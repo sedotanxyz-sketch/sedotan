@@ -54,7 +54,7 @@ footer{color:var(--mute);font-size:14px;margin-top:16px}
   <div class="brand">Sedotan</div>
   <h1>Seberapa ramai Robinhood Chain hari ini?</h1>
   <p>Ringkasan aktivitas jaringan yang bisa dibuka siapa saja. Tidak perlu login dan tidak perlu menyambungkan wallet.</p>
-  <span class="badge">Data contoh, belum terhubung ke chain</span>
+  <span class="badge">Blok terbaru sudah langsung dari chain, angka lain masih contoh</span>
 </header>
 
 <div class="stats" id="stats"></div>
@@ -86,7 +86,7 @@ footer{color:var(--mute);font-size:14px;margin-top:16px}
   <form class="find" id="find"><input id="addr" placeholder="0x…" aria-label="Alamat wallet atau kontrak" autocomplete="off" spellcheck="false"><button type="submit">Cari alamat</button></form>
   <div class="res" id="res" role="status"></div>
 </section>
-<footer>Semua angka di halaman ini adalah contoh untuk menguji tampilan.</footer>
+<footer>Hanya angka blok terbaru yang diambil langsung dari chain. Angka lainnya masih contoh.</footer>
 </div>
 <script>
 var nf=new Intl.NumberFormat("id-ID");
@@ -96,6 +96,14 @@ var tx=series(30,48000,0.5,7),nu=series(30,1400,0.6,13);
 var protos=[["Uniswap AMM",18420],["Pleiades AMM",9310],["Stock Token",7755],["Jembatan",4120],["Lainnya",3015]];
 function stat(l,v,d){return'<div class="stat"><small>'+l+'</small><b>'+v+'</b><span>'+d+'</span></div>'}
 document.getElementById("stats").innerHTML=stat("Transaksi hari ini",nf.format(tx[29]),"contoh")+stat("Wallet aktif",nf.format(11840),"contoh")+stat("Blok terbaru","#1.204.553","contoh")+stat("Wallet baru",nf.format(nu[29]),"contoh");
+var blk=document.querySelectorAll(".stat")[2],bb=blk.querySelector("b"),bs=blk.querySelector("span");
+function muatBlok(){
+  fetch("https://rpc.mainnet.chain.robinhood.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_blockNumber",params:[]})})
+  .then(function(r){return r.json()})
+  .then(function(j){bb.textContent="#"+nf.format(parseInt(j.result,16));bs.textContent="langsung dari chain"})
+  .catch(function(){bb.textContent="#1.204.553";bs.textContent="contoh (gagal terhubung ke chain)"});
+}
+muatBlok();setInterval(muatBlok,15000);
 function bars(el,data,d,color){
   var v=data.slice(30-d),W=640,H=200,p=24,max=Math.max.apply(null,v),bw=(W-p*2)/v.length,o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Diagram batang '+d+' hari terakhir">';
   o+='<line x1="'+p+'" y1="'+(H-p)+'" x2="'+(W-p)+'" y2="'+(H-p)+'" stroke="currentColor" opacity=".25"/>';
