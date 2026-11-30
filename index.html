@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sedotan – Pelacak aktivitas Robinhood Chain</title>
+<style>
+:root{--bg:#EEF1EF;--panel:#FFFFFF;--ink:#16211F;--mute:#576461;--line:#D3DAD7;--acc:#0E6B73;--acc2:#C77A12;--bar:#BFD9DB;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101615;--panel:#18211F;--ink:#E6ECEA;--mute:#98A5A2;--line:#27322F;--acc:#5CC4CE;--acc2:#F0B35C;--bar:#25454A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101615;--panel:#18211F;--ink:#E6ECEA;--mute:#98A5A2;--line:#27322F;--acc:#5CC4CE;--acc2:#F0B35C;--bar:#25454A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 48px}
+header{padding:40px 0 20px}
+h1{font-size:clamp(30px,6vw,48px);max-width:18ch}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:22px;color:var(--acc);margin-bottom:14px}
+header p{color:var(--mute);max-width:52ch;margin:10px 0 0}
+.badge{display:inline-block;border:1px solid var(--acc2);color:var(--acc2);border-radius:6px;padding:2px 10px;font-size:14px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat small{color:var(--mute);display:block}
+.stat b{font-size:28px;font-family:Georgia,serif}
+.stat span{font-size:14px;color:var(--acc)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:12px 0}
+section h2{font-size:22px;margin-bottom:4px}
+section>p{color:var(--mute);margin:0 0 14px}
+.tabs{display:flex;gap:6px;float:right}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chart{overflow-x:auto}
+svg{display:block;width:100%;height:auto;min-width:520px}
+.proto{display:grid;gap:10px}
+.proto div{display:grid;grid-template-columns:130px 1fr 80px;gap:12px;align-items:center}
+.track{background:var(--bar);border-radius:5px;height:14px}
+.track i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.proto b{text-align:right;font-weight:500}
+.find{display:flex;gap:8px;flex-wrap:wrap}
+.find input{flex:1 1 280px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.res{margin-top:14px;color:var(--mute)}
+.res b{color:var(--ink)}
+.err{color:#B3261E}
+@media (prefers-color-scheme:dark){.err{color:#FF8A80}}
+footer{color:var(--mute);font-size:14px;margin-top:16px}
+@media (max-width:560px){.proto div{grid-template-columns:100px 1fr 64px}.tabs{float:none;margin:6px 0 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Sedotan</div>
+  <h1>Seberapa ramai Robinhood Chain hari ini?</h1>
+  <p>Ringkasan aktivitas jaringan yang bisa dibuka siapa saja. Tidak perlu login dan tidak perlu menyambungkan wallet.</p>
+  <span class="badge">Data contoh, belum terhubung ke chain</span>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<section>
+  <div class="tabs" role="group" aria-label="Rentang waktu">
+    <button data-d="7" aria-pressed="true">7 hari</button><button data-d="30" aria-pressed="false">30 hari</button>
+  </div>
+  <h2>Transaksi per hari</h2>
+  <p>Jumlah transaksi yang tercatat di chain tiap hari.</p>
+  <div class="chart" id="chart"></div>
+</section>
+
+<section>
+  <h2>Protokol paling ramai</h2>
+  <p>Jumlah transaksi ke kontrak masing-masing dalam 24 jam terakhir.</p>
+  <div class="proto" id="proto"></div>
+</section>
+
+<section>
+  <h2>Wallet baru per hari</h2>
+  <p>Alamat yang baru pertama kali bertransaksi.</p>
+  <div class="chart" id="newu"></div>
+</section>
+
+<section>
+  <h2>Cari alamat</h2>
+  <p>Tempel alamat wallet atau kontrak untuk melihat aktivitasnya.</p>
+  <form class="find" id="find"><input id="addr" placeholder="0x…" aria-label="Alamat wallet atau kontrak" autocomplete="off" spellcheck="false"><button type="submit">Cari alamat</button></form>
+  <div class="res" id="res" role="status"></div>
+</section>
+<footer>Semua angka di halaman ini adalah contoh untuk menguji tampilan.</footer>
+</div>
+<script>
+var nf=new Intl.NumberFormat("id-ID");
+function rnd(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280}}
+function series(n,base,vary,seed){var r=rnd(seed),a=[];for(var i=0;i<n;i++)a.push(Math.round(base*(0.7+r()*vary+i/n*0.3)));return a}
+var tx=series(30,48000,0.5,7),nu=series(30,1400,0.6,13);
+var protos=[["Uniswap AMM",18420],["Pleiades AMM",9310],["Stock Token",7755],["Jembatan",4120],["Lainnya",3015]];
+function stat(l,v,d){return'<div class="stat"><small>'+l+'</small><b>'+v+'</b><span>'+d+'</span></div>'}
+document.getElementById("stats").innerHTML=stat("Transaksi hari ini",nf.format(tx[29]),"contoh")+stat("Wallet aktif",nf.format(11840),"contoh")+stat("Blok terbaru","#1.204.553","contoh")+stat("Wallet baru",nf.format(nu[29]),"contoh");
+function bars(el,data,d,color){
+  var v=data.slice(30-d),W=640,H=200,p=24,max=Math.max.apply(null,v),bw=(W-p*2)/v.length,o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Diagram batang '+d+' hari terakhir">';
+  o+='<line x1="'+p+'" y1="'+(H-p)+'" x2="'+(W-p)+'" y2="'+(H-p)+'" stroke="currentColor" opacity=".25"/>';
+  v.forEach(function(x,i){var h=(x/max)*(H-p*2-10);o+='<rect x="'+(p+i*bw+bw*.15)+'" y="'+(H-p-h)+'" width="'+(bw*.7)+'" height="'+h+'" rx="2" fill="'+color+'"><title>'+nf.format(x)+'</title></rect>'});
+  o+='<text x="'+p+'" y="'+(H-6)+'" font-size="11" fill="currentColor" opacity=".6">'+d+' hari lalu</text><text x="'+(W-p)+'" y="'+(H-6)+'" font-size="11" text-anchor="end" fill="currentColor" opacity=".6">hari ini</text></svg>';
+  el.innerHTML=o;
+}
+var days=7;
+function draw(){bars(document.getElementById("chart"),tx,days,"var(--acc)");bars(document.getElementById("newu"),nu,days,"var(--acc2)")}
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){days=+b.dataset.d;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()}});
+draw();
+var pm=protos[0][1];
+document.getElementById("proto").innerHTML=protos.map(function(p){return'<div><span>'+p[0]+'</span><span class="track"><i style="width:'+(p[1]/pm*100)+'%"></i></span><b>'+nf.format(p[1])+'</b></div>'}).join("");
+document.getElementById("find").onsubmit=function(e){
+  e.preventDefault();var a=document.getElementById("addr").value.trim(),r=document.getElementById("res");
+  if(!/^0x[0-9a-fA-F]{40}$/.test(a)){r.innerHTML='<span class="err">Alamat tidak valid. Alamat diawali 0x dan diikuti 40 karakter angka atau huruf a sampai f.</span>';return}
+  r.innerHTML='Alamat <b>'+a.slice(0,8)+'…'+a.slice(-6)+'</b> valid. Riwayat aktivitasnya akan tampil di sini setelah halaman terhubung ke chain.';
+};
+</script>
+</body>
+</html>
