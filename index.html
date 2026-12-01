@@ -4,146 +4,226 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sedotan – Pelacak aktivitas Robinhood Chain</title>
+<meta name="description" content="Pantau aktivitas Robinhood Chain secara langsung. Tanpa login, tanpa wallet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥤%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#EEF1EF;--panel:#FFFFFF;--ink:#16211F;--mute:#576461;--line:#D3DAD7;--acc:#0E6B73;--acc2:#C77A12;--bar:#BFD9DB;
+:root{--bg:#F2F6F5;--panel:#FFFFFF;--ink:#0F1A19;--mute:#566562;--line:#D6DFDD;--acc:#0B7A82;--acc2:#D9822B;--g1:rgba(11,122,130,.22);--g2:rgba(217,130,43,.2);--ok:#1B9E5A;--err:#B3261E;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101615;--panel:#18211F;--ink:#E6ECEA;--mute:#98A5A2;--line:#27322F;--acc:#5CC4CE;--acc2:#F0B35C;--bar:#25454A;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101615;--panel:#18211F;--ink:#E6ECEA;--mute:#98A5A2;--line:#27322F;--acc:#5CC4CE;--acc2:#F0B35C;--bar:#25454A;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1110;--panel:#121C1B;--ink:#E9F0EF;--mute:#93A29F;--line:#223230;--acc:#4FD1C5;--acc2:#F2A65A;--g1:rgba(79,209,197,.2);--g2:rgba(242,166,90,.16);--ok:#4ADE80;--err:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1110;--panel:#121C1B;--ink:#E9F0EF;--mute:#93A29F;--line:#223230;--acc:#4FD1C5;--acc2:#F2A65A;--g1:rgba(79,209,197,.2);--g2:rgba(242,166,90,.16);--ok:#4ADE80;--err:#FF8A80;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
-.wrap{max-width:1000px;margin:0 auto;padding:0 20px 48px}
-header{padding:40px 0 20px}
-h1{font-size:clamp(30px,6vw,48px);max-width:18ch}
-.brand{font-family:Georgia,serif;font-weight:700;font-size:22px;color:var(--acc);margin-bottom:14px}
-header p{color:var(--mute);max-width:52ch;margin:10px 0 0}
-.badge{display:inline-block;border:1px solid var(--acc2);color:var(--acc2);border-radius:6px;padding:2px 10px;font-size:14px;margin-top:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:20px 0}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.stat small{color:var(--mute);display:block}
-.stat b{font-size:28px;font-family:Georgia,serif}
-.stat span{display:block;font-size:14px;color:var(--acc)}
-section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin:12px 0}
-section h2{font-size:22px;margin-bottom:4px}
-section>p{color:var(--mute);margin:0 0 14px}
-.tabs{display:flex;gap:6px;float:right}
-button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
-button[aria-pressed="true"]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.chart{overflow-x:auto}
-svg{display:block;width:100%;height:auto;min-width:520px}
-.proto{display:grid;gap:10px}
-.proto div{display:grid;grid-template-columns:130px 1fr 80px;gap:12px;align-items:center}
-.track{background:var(--bar);border-radius:5px;height:14px}
-.track i{display:block;height:100%;background:var(--acc);border-radius:5px}
-.proto b{text-align:right;font-weight:500}
-.find{display:flex;gap:8px;flex-wrap:wrap}
-.find input{flex:1 1 280px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.res{margin-top:14px;color:var(--mute)}
-.res b{color:var(--ink)}
-.err{color:#B3261E}
-@media (prefers-color-scheme:dark){.err{color:#FF8A80}}
-footer{color:var(--mute);font-size:14px;margin-top:16px}
-@media (max-width:560px){.proto div{grid-template-columns:100px 1fr 64px}.tabs{float:none;margin:6px 0 12px}}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,.brand,.num{font-family:Sora,"Plus Jakarta Sans",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:800;font-size:20px;text-decoration:none;color:var(--acc)}
+.nav nav{display:flex;gap:6px;align-items:center}
+.nav a.l{text-decoration:none;color:var(--mute);padding:6px 10px;border-radius:8px;font-size:15px}
+.nav a.l:hover{color:var(--ink);background:var(--panel)}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer;transition:transform .15s,border-color .15s}
+button:hover{border-color:var(--acc);transform:translateY(-1px)}
+button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{position:relative;overflow:hidden;padding:84px 0 56px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);z-index:0;animation:drift 16s ease-in-out infinite alternate}
+.b1{width:420px;height:420px;background:var(--g1);top:-120px;left:-80px}
+.b2{width:360px;height:360px;background:var(--g2);top:20px;right:-60px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(50px,36px) scale(1.12)}}
+.hero .wrap{position:relative;z-index:1}
+.live{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 14px 5px 11px;font-size:14px;font-weight:500}
+.live i{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.live.on i{background:var(--ok);animation:pulse 1.8s infinite}
+.live.off i{background:var(--err)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+h1{font-size:clamp(34px,7vw,66px);line-height:1.08;font-weight:800;margin:22px 0 18px;max-width:15ch;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:18px;max-width:52ch;margin:0 0 28px}
+.cta{display:inline-block;text-decoration:none;font-weight:600;background:var(--acc);color:var(--bg);padding:12px 22px;border-radius:12px;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px var(--g1)}
+section.s{padding:28px 0}
+h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px;letter-spacing:-.01em}
+.hint{color:var(--mute);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 14px 30px var(--g1)}
+.card small{display:block;color:var(--mute);font-size:14px}
+.num{font-size:clamp(26px,4vw,34px);font-weight:800;display:block;margin:4px 0;letter-spacing:-.02em;overflow-wrap:anywhere}
+.num.sk{color:transparent;border-radius:8px;width:70%;background:linear-gradient(90deg,var(--line),var(--panel),var(--line));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.card span.t{font-size:13px;color:var(--mute)}
+.banner{display:none;margin:0 0 16px;padding:12px 16px;border:1px solid var(--err);color:var(--err);border-radius:12px;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner.show{display:flex}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+svg{display:block;width:100%;height:auto}
+.bar{fill:var(--acc);transform-box:fill-box;transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*20ms);transition:fill .2s}
+.bar:hover{fill:var(--acc2)}
+@keyframes grow{from{transform:scaleY(0)}}
+.axis{fill:var(--mute);font-size:11px}
+.msg{color:var(--mute);padding:28px 0;text-align:center}
+.rows{display:grid}
+.row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);align-items:center;animation:in .4s both}
+.row.h{color:var(--mute);font-size:13px;border-bottom:1px solid var(--line);animation:none}
+.row a{color:var(--acc);font-weight:600;text-decoration:none}
+.row a:hover{text-decoration:underline}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 280px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.res{margin-top:16px}
+.res dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0}
+.res dl div{border:1px solid var(--line);border-radius:12px;padding:12px;animation:in .4s both}
+.res dt{font-size:13px;color:var(--mute)}
+.res dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+.err{color:var(--err)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0;color:var(--mute);font-size:14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (max-width:640px){.nav a.l{display:none}.row{grid-template-columns:1fr 1fr}.row>:nth-child(3){grid-column:1/-1}.hero{padding-top:56px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand">Sedotan</div>
-  <h1>Seberapa ramai Robinhood Chain hari ini?</h1>
-  <p>Ringkasan aktivitas jaringan yang bisa dibuka siapa saja. Tidak perlu login dan tidak perlu menyambungkan wallet.</p>
-  <span class="badge">Tiga angka ringkasan dan grafik transaksi langsung dari chain, sisanya masih contoh</span>
-</header>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#atas">Sedotan</a>
+  <nav><a class="l" href="#ringkasan">Ringkasan</a><a class="l" href="#grafik">Grafik</a><a class="l" href="#blok">Blok</a><a class="l" href="#cari">Cari alamat</a><button id="tema" aria-label="Ganti tema terang atau gelap">◐</button></nav>
+</div></header>
 
-<div class="stats" id="stats"></div>
-
-<section>
-  <div class="tabs" role="group" aria-label="Rentang waktu">
-    <button data-d="7" aria-pressed="true">7 hari</button><button data-d="30" aria-pressed="false">30 hari</button>
+<main id="atas">
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <span class="live" id="live" role="status"><i></i><b id="liveTxt">Menghubungkan…</b></span>
+    <h1>Denyut <em>Robinhood Chain</em>, langsung di layarmu.</h1>
+    <p class="sub">Pantau transaksi, alamat, dan blok terbaru secara langsung. Tidak perlu login dan tidak perlu menyambungkan wallet.</p>
+    <a class="cta" href="#ringkasan">Lihat data langsung</a>
   </div>
-  <h2>Transaksi per hari</h2>
-  <p>Jumlah transaksi yang tercatat di chain tiap hari. <span id="txnote">(data contoh)</span></p>
-  <div class="chart" id="chart"></div>
 </section>
 
-<section>
-  <h2>Protokol paling ramai</h2>
-  <p>Jumlah transaksi ke kontrak masing-masing dalam 24 jam terakhir.</p>
-  <div class="proto" id="proto"></div>
+<div class="wrap">
+<div class="banner" id="banner" role="alert"><span>Data langsung tidak bisa dimuat saat ini.</span><button id="ulang">Coba lagi</button></div>
+
+<section class="s rv" id="ringkasan">
+  <h2>Ringkasan jaringan</h2><p class="hint">Angka diperbarui otomatis setiap 30 detik.</p>
+  <div class="grid" id="cards"></div>
 </section>
 
-<section>
-  <h2>Wallet baru per hari</h2>
-  <p>Alamat yang baru pertama kali bertransaksi.</p>
-  <div class="chart" id="newu"></div>
+<section class="s rv" id="grafik">
+  <h2>Transaksi per hari</h2><p class="hint" id="chartHint">Jumlah transaksi tercatat tiap hari. Hari ini belum dihitung karena belum lengkap.</p>
+  <div class="card" style="padding:18px">
+    <div class="tabs" role="group" aria-label="Rentang waktu"><button data-d="7" aria-pressed="false">7 hari</button><button data-d="14" aria-pressed="false">14 hari</button><button data-d="30" aria-pressed="true">30 hari</button></div>
+    <div id="chart"><p class="msg">Memuat grafik…</p></div>
+  </div>
 </section>
 
-<section>
-  <h2>Cari alamat</h2>
-  <p>Tempel alamat wallet atau kontrak untuk melihat aktivitasnya.</p>
-  <form class="find" id="find"><input id="addr" placeholder="0x…" aria-label="Alamat wallet atau kontrak" autocomplete="off" spellcheck="false"><button type="submit">Cari alamat</button></form>
-  <div class="res" id="res" role="status"></div>
+<section class="s rv" id="blok">
+  <h2>Blok terbaru</h2><p class="hint">Blok yang baru saja ditambahkan ke chain.</p>
+  <div class="card" style="padding:10px 18px"><div class="rows" id="blocks"><p class="msg">Memuat blok…</p></div></div>
 </section>
-<footer>Tiga angka ringkasan diambil dari Blockscout, penjelajah resmi Robinhood Chain. Protokol ramai, wallet baru, dan pencarian alamat masih contoh.</footer>
+
+<section class="s rv" id="cari">
+  <h2>Cari alamat</h2><p class="hint">Tempel alamat wallet atau kontrak (diawali 0x) untuk melihat ringkasannya.</p>
+  <div class="card" style="padding:20px">
+    <form id="f"><input id="a" placeholder="0x…" aria-label="Alamat wallet atau kontrak" autocomplete="off" spellcheck="false"><button class="cta" style="border:0" type="submit">Cari</button></form>
+    <div class="res" id="res" role="status"></div>
+  </div>
+</section>
 </div>
+</main>
+
+<footer><div class="wrap">Sedotan menampilkan data publik Robinhood Chain dari <a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener">Blockscout</a>. Hanya membaca data, tidak pernah meminta wallet atau dana. Bukan nasihat keuangan.</div></footer>
+
 <script>
-var nf=new Intl.NumberFormat("id-ID");
-function rnd(seed){var s=seed;return function(){s=(s*9301+49297)%233280;return s/233280}}
-function series(n,base,vary,seed){var r=rnd(seed),a=[];for(var i=0;i<n;i++)a.push(Math.round(base*(0.7+r()*vary+i/n*0.3)));return a}
-var tx=series(30,48000,0.5,7),nu=series(30,1400,0.6,13);
-var protos=[["Uniswap AMM",18420],["Pleiades AMM",9310],["Stock Token",7755],["Jembatan",4120],["Lainnya",3015]];
-function stat(l,v,d){return'<div class="stat"><small>'+l+'</small><b>'+v+'</b><span>'+d+'</span></div>'}
-document.getElementById("stats").innerHTML=stat("Transaksi hari ini",nf.format(tx[29]),"contoh")+stat("Total alamat",nf.format(11840),"contoh")+stat("Total blok","1.204.553","contoh")+stat("Wallet baru",nf.format(nu[29]),"contoh");
-var cards=document.querySelectorAll(".stat");
-function setCard(i,val,note){cards[i].querySelector("b").textContent=val;cards[i].querySelector("span").textContent=note}
-function muat(){
-  fetch("https://robinhoodchain.blockscout.com/api/v2/stats")
-  .then(function(r){return r.json()})
-  .then(function(j){
-    setCard(0,nf.format(+j.transactions_today),"langsung dari chain");
-    setCard(1,nf.format(+j.total_addresses),"langsung dari chain");
-    setCard(2,nf.format(+j.total_blocks),"langsung dari chain");
-  })
-  .catch(function(){[0,1,2].forEach(function(i){cards[i].querySelector("span").textContent="contoh (gagal terhubung ke chain)"})});
+(function(){
+var API="https://robinhoodchain.blockscout.com/api/v2",EXP="https://robinhoodchain.blockscout.com";
+var nf=new Intl.NumberFormat("id-ID"),cf=new Intl.NumberFormat("id-ID",{notation:"compact",maximumFractionDigits:1});
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function get(p){return fetch(API+p).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+
+/* tema */
+$("tema").onclick=function(){var d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dark?"light":"dark"};
+
+/* muncul saat digulir */
+var rv=document.querySelectorAll(".rv");
+if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});rv.forEach(function(x){io.observe(x)})}else{rv.forEach(function(x){x.classList.add("in")})}
+
+/* angka berjalan */
+function countTo(el,to,fmt){var from=el._v||0;el._v=to;el.classList.remove("sk");
+  if(reduce||from===to){el.textContent=fmt(to);return}
+  var t0=performance.now(),d=900;(function f(t){var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f)})(t0)}
+var fi=function(n){return nf.format(Math.round(n))};
+var defs=[
+ ["Transaksi hari ini",function(j){return +j.transactions_today},fi,"transaksi tercatat hari ini"],
+ ["Total transaksi",function(j){return +j.total_transactions},fi,"sejak chain dimulai"],
+ ["Total alamat",function(j){return +j.total_addresses},fi,"alamat yang pernah muncul"],
+ ["Total blok",function(j){return +j.total_blocks},fi,"blok tercatat"],
+ ["Harga gas rata-rata",function(j){return +j.gas_prices.average.price},function(n){return n.toFixed(3).replace(".",",")+" Gwei"},"biaya transaksi saat ini"],
+ ["Waktu antar blok",function(j){return +j.average_block_time},function(n){return n>=1000?(n/1000).toFixed(1).replace(".",",")+" dtk":Math.round(n)+" ms"},"rata-rata"]
+];
+$("cards").innerHTML=defs.map(function(d){return'<div class="card"><small>'+d[0]+'</small><span class="num sk">0</span><span class="t">'+d[3]+'</span></div>'}).join("");
+var nums=document.querySelectorAll("#cards .num");
+
+function setLive(ok){var l=$("live");l.className="live "+(ok?"on":"off");$("liveTxt").textContent=ok?"Langsung dari chain":"Tidak terhubung";$("banner").classList.toggle("show",!ok)}
+function loadStats(){
+  return get("/stats").then(function(j){
+    defs.forEach(function(d,i){var v=d[1](j);if(isFinite(v))countTo(nums[i],v,d[2]);else nums[i].textContent="—"});
+    setLive(true);
+  }).catch(function(){nums.forEach(function(n){if(n.classList.contains("sk")){n.classList.remove("sk");n.textContent="—"}});setLive(false)});
 }
-muat();setInterval(muat,30000);
-function bars(el,data,d,color,endLabel){
-  var v=data.slice(-d),W=640,H=200,p=24,max=Math.max.apply(null,v),bw=(W-p*2)/v.length,o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Diagram batang '+d+' hari terakhir">';
-  o+='<line x1="'+p+'" y1="'+(H-p)+'" x2="'+(W-p)+'" y2="'+(H-p)+'" stroke="currentColor" opacity=".25"/>';
-  v.forEach(function(x,i){var h=(x/max)*(H-p*2-10);o+='<rect x="'+(p+i*bw+bw*.15)+'" y="'+(H-p-h)+'" width="'+(bw*.7)+'" height="'+h+'" rx="2" fill="'+color+'"><title>'+nf.format(x)+'</title></rect>'});
-  o+='<text x="'+p+'" y="'+(H-6)+'" font-size="11" fill="currentColor" opacity=".6">'+d+' hari lalu</text><text x="'+(W-p)+'" y="'+(H-6)+'" font-size="11" text-anchor="end" fill="currentColor" opacity=".6">'+(endLabel||"hari ini")+'</text></svg>';
-  el.innerHTML=o;
+
+/* grafik */
+var series=[],days=30;
+function dl(s){return new Date(s+"T00:00:00Z").toLocaleDateString("id-ID",{day:"numeric",month:"short",timeZone:"UTC"})}
+function drawChart(){
+  var v=series.slice(-days);if(!v.length)return;
+  var W=720,H=250,pt=24,pb=30,max=Math.max.apply(null,v.map(function(x){return x.n})),bw=(W-16)/v.length,o='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Diagram batang transaksi per hari">';
+  [0,.5,1].forEach(function(f){var y=H-pb-f*(H-pb-pt);o+='<line x1="8" x2="'+(W-8)+'" y1="'+y+'" y2="'+y+'" stroke="var(--line)"/>';if(f)o+='<text class="axis" x="10" y="'+(y-4)+'">'+cf.format(max*f)+'</text>'});
+  v.forEach(function(x,i){var h=Math.max(2,x.n/max*(H-pb-pt));o+='<rect class="bar" style="--i:'+i+'" x="'+(8+i*bw+bw*.14)+'" y="'+(H-pb-h)+'" width="'+(bw*.72)+'" height="'+h+'" rx="3"><title>'+dl(x.d)+': '+nf.format(x.n)+' transaksi</title></rect>'});
+  o+='<text class="axis" x="8" y="'+(H-8)+'">'+dl(v[0].d)+'</text><text class="axis" x="'+(W-8)+'" y="'+(H-8)+'" text-anchor="end">'+dl(v[v.length-1].d)+'</text></svg>';
+  $("chart").innerHTML=o;
 }
-var days=7;
-function draw(){bars(document.getElementById("chart"),tx,days,"var(--acc)",txReal?"kemarin":"hari ini");bars(document.getElementById("newu"),nu,days,"var(--acc2)")}
-document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){days=+b.dataset.d;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()}});
-draw();
-var pm=protos[0][1];
-document.getElementById("proto").innerHTML=protos.map(function(p){return'<div><span>'+p[0]+'</span><span class="track"><i style="width:'+(p[1]/pm*100)+'%"></i></span><b>'+nf.format(p[1])+'</b></div>'}).join("");
-document.getElementById("find").onsubmit=function(e){
-  e.preventDefault();var a=document.getElementById("addr").value.trim(),r=document.getElementById("res");
-  if(!/^0x[0-9a-fA-F]{40}$/.test(a)){r.innerHTML='<span class="err">Alamat tidak valid. Alamat diawali 0x dan diikuti 40 karakter angka atau huruf a sampai f.</span>';return}
-  r.innerHTML='Alamat <b>'+a.slice(0,8)+'…'+a.slice(-6)+'</b> valid. Riwayat aktivitasnya akan tampil di sini setelah halaman terhubung ke chain.';
-};
-var txReal=false;
-function muatGrafik(){
-  fetch("https://robinhoodchain.blockscout.com/api/v2/stats/charts/transactions")
-  .then(function(r){return r.json()})
-  .then(function(j){
+function loadChart(){
+  return get("/stats/charts/transactions").then(function(j){
     var today=new Date().toISOString().slice(0,10);
-    var v=(j.chart_data||[]).filter(function(x){return x.date<today}).map(function(x){
-      var n=x.transactions_count!==undefined?x.transactions_count:(x.transaction_count!==undefined?x.transaction_count:x.tx_count);return +n});
-    v=v.filter(function(n){return isFinite(n)});
-    if(v.length<7)throw new Error("data kurang");
-    tx=v;txReal=true;
-    document.getElementById("txnote").textContent="(langsung dari chain, hari ini belum dihitung)";
-    draw();
-  })
-  .catch(function(){document.getElementById("txnote").textContent="(contoh, gagal terhubung ke chain)"});
+    series=(j.chart_data||[]).map(function(x){var n=x.transactions_count!==undefined?x.transactions_count:(x.transaction_count!==undefined?x.transaction_count:x.tx_count);return{d:x.date,n:+n}}).filter(function(x){return x.d<today&&isFinite(x.n)});
+    if(series.length<2)throw new Error("kosong");drawChart();
+  }).catch(function(){$("chart").innerHTML='<p class="msg">Grafik tidak bisa dimuat saat ini. Coba muat ulang halaman nanti.</p>'});
 }
-muatGrafik();
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){days=+b.dataset.d;document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});drawChart()}});
+
+/* blok terbaru */
+function ago(t){var s=Math.max(0,Math.round((Date.now()-new Date(t))/1000));return s<60?s+" dtk lalu":s<3600?Math.floor(s/60)+" mnt lalu":Math.floor(s/3600)+" jam lalu"}
+function loadBlocks(){
+  return get("/blocks").then(function(j){
+    var it=(j.items||[]).slice(0,8);if(!it.length)throw new Error("kosong");
+    $("blocks").innerHTML='<div class="row h"><span>Blok</span><span>Waktu</span><span>Transaksi</span></div>'+it.map(function(b,i){
+      var tc=b.transactions_count!==undefined?b.transactions_count:(b.transaction_count!==undefined?b.transaction_count:b.tx_count);
+      return'<div class="row" style="animation-delay:'+i*40+'ms"><a href="'+EXP+'/block/'+esc(b.height)+'" target="_blank" rel="noopener">#'+nf.format(b.height)+'</a><span>'+esc(ago(b.timestamp))+'</span><span>'+(tc===undefined?"—":nf.format(tc))+'</span></div>'}).join("");
+  }).catch(function(){if(!$("blocks").querySelector(".row"))$("blocks").innerHTML='<p class="msg">Daftar blok tidak bisa dimuat saat ini.</p>'});
+}
+
+/* cari alamat */
+function eth(w){if(w==null)return"—";try{return nf.format(Number(BigInt(w)/BigInt("100000000000000"))/10000)+" ETH"}catch(e){return"—"}}
+$("f").onsubmit=function(e){
+  e.preventDefault();var a=$("a").value.trim(),r=$("res");
+  if(!/^0x[0-9a-fA-F]{40}$/.test(a)){r.innerHTML='<span class="err">Alamat tidak valid. Alamat diawali 0x lalu 40 karakter angka atau huruf a sampai f.</span>';return}
+  r.textContent="Mencari…";
+  Promise.all([get("/addresses/"+a),get("/addresses/"+a+"/counters").catch(function(){return{}})]).then(function(x){
+    var d=x[0],c=x[1];
+    r.innerHTML='<dl><div><dt>Jenis</dt><dd>'+(d.is_contract?"Kontrak":"Wallet")+'</dd></div><div><dt>Saldo</dt><dd>'+eth(d.coin_balance)+'</dd></div><div><dt>Transaksi</dt><dd>'+(c.transactions_count!==undefined?nf.format(+c.transactions_count):"—")+'</dd></div><div><dt>Transfer token</dt><dd>'+(c.token_transfers_count!==undefined?nf.format(+c.token_transfers_count):"—")+'</dd></div></dl><p><a href="'+EXP+'/address/'+a+'" target="_blank" rel="noopener">Lihat detail lengkap di Blockscout</a></p>';
+  }).catch(function(err){r.innerHTML='<span class="err">'+(String(err.message)==="404"?"Alamat ini belum pernah muncul di chain.":"Data alamat tidak bisa dimuat saat ini.")+'</span>'});
+};
+
+/* mulai */
+function muat(){loadStats();loadChart();loadBlocks()}
+$("ulang").onclick=muat;muat();
+setInterval(loadStats,30000);setInterval(loadBlocks,15000);
+})();
 </script>
 </body>
 </html>
