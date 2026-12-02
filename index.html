@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sedotan – Pelacak aktivitas Robinhood Chain</title>
 <meta name="description" content="Pantau aktivitas Robinhood Chain secara langsung. Tanpa login, tanpa wallet.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B7A82'/%3E%3Cpath d='M11 25V11a4 4 0 0 1 4-4h6' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071F20'/%3E%3Cpath d='M5 24H11V16L18 9H26' fill='none' stroke='%238FF3C4' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Sedotan – Robinhood Chain tracker">
 <meta property="og:description" content="Live Robinhood Chain activity. No login, no wallet.">
 <meta property="og:image" content="https://sedotanxyz-sketch.github.io/sedotan/og.png">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#061819;--panel:#0B2527;--ink:#E4F5F1;--mute:#8DB5AF;--line:#154041;--acc:#5EEAD4;--acc2:#4CC3E0;--g1:rgba(94,234,212,.18);--g2:rgba(76,195,224,.16);--ok:#4ADE80;--err:#FF9B91;--hov:rgba(94,234,212,.06);
+:root{--bg:#061819;--panel:#0B2527;--ink:#E4F5F1;--mute:#8DB5AF;--line:#154041;--acc:#8FF3C4;--acc2:#4CC3E0;--g1:rgba(143,243,196,.16);--g2:rgba(76,195,224,.16);--ok:#4ADE80;--err:#FF9B91;--hov:rgba(143,243,196,.06);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 :root[data-theme="light"]{--bg:#EAF4F2;--panel:#FFFFFF;--ink:#08201F;--mute:#3F6663;--line:#C4DAD6;--acc:#0A7F73;--acc2:#0E7490;--g1:rgba(10,127,115,.2);--g2:rgba(14,116,144,.16);--ok:#15803D;--err:#B3261E;--hov:rgba(10,127,115,.07);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
@@ -116,23 +116,26 @@ td a{color:var(--acc);font-weight:600;text-decoration:none}td a:hover{text-decor
 .badge{display:inline-block;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:2px 10px;font-size:12px}
 .err button,.msg button{margin-left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero{padding:32px 0 20px}
+.hc{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:34px 26px;display:grid;gap:26px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--panel) 94%,#000),color-mix(in srgb,var(--acc) 11%,var(--panel)))}
+.hc::after{content:"";position:absolute;inset:-40% -30%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.05) 50%,transparent 58%);transform:translateX(-55%);animation:sheen 10s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{55%,100%{transform:translateX(55%)}}
+.ht,.art{position:relative;z-index:1}
+.ht h1{max-width:none;margin:20px 0 14px}
+.art{width:100%;max-width:470px;justify-self:center;height:auto}
+.bars4 line{stroke:var(--acc);stroke-width:6;stroke-linecap:round;transform-box:fill-box;transform-origin:bottom;animation:b4 4s ease-in-out infinite;animation-delay:calc(var(--n)*.18s)}
+@keyframes b4{0%,100%{transform:scaleY(.3)}35%,70%{transform:scaleY(1)}}
+.mint{color:var(--acc)}
+@media (min-width:860px){.hc{grid-template-columns:1.05fr 1fr;padding:54px 50px}}
 </style>
 </head>
 <body>
 <noscript><p class="strip" style="padding:12px 20px">Sedotan membutuhkan JavaScript untuk menampilkan data. / Sedotan needs JavaScript to show data.</p></noscript>
 <a class="skip" href="#atas" data-t="skip"></a>
-<header class="nav"><div class="wrap"><a class="brand" href="#atas"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7A82"/><stop offset="1" stop-color="#D9822B"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M11 25V11a4 4 0 0 1 4-4h6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sedotan</a><nav class="links" aria-label="Menu"><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><button class="lang" id="lang" aria-label="Language">EN</button><button id="tema" aria-label="Theme">◐</button></div></div></header>
+<header class="nav"><div class="wrap"><a class="brand" href="#atas"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25H10V16L17 9H26" fill="none" stroke="var(--acc)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="9" r="2.2" fill="var(--ink)"/></svg>Sedotan</a><nav class="links" aria-label="Menu"><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><button class="lang" id="lang" aria-label="Language">EN</button><button id="tema" aria-label="Theme">◐</button></div></div></header>
 
 <main id="atas" tabindex="-1">
-<section class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="wrap">
-    <span class="live" id="live" role="status"><i></i><b id="liveTxt">Menghubungkan…</b></span>
-    <h1 data-t="h1"></h1>
-    <p class="sub" data-t="sub"></p>
-    <a class="cta" href="#ringkasan" data-t="cta"></a><p class="disc" data-t="disc"></p>
-  </div>
-</section>
+<section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt">Menghubungkan…</b></span><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 430 300" aria-hidden="true"><defs><mask id="tm" maskUnits="userSpaceOnUse" x="0" y="0" width="430" height="300"><rect width="430" height="300" fill="#fff"/><path d="M24 262H112V194L198 108H298" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M24 262H112V194L198 108H298" fill="none" stroke="var(--acc)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" mask="url(#tm)"/><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="0s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="-1.33s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="-2.66s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><g class="bars4"><line x1="338" y1="272" x2="338" y2="232" style="--n:0"/><line x1="362" y1="272" x2="362" y2="192" style="--n:1"/><line x1="386" y1="272" x2="386" y2="147" style="--n:2"/><line x1="410" y1="272" x2="410" y2="97" style="--n:3"/></g></svg></div></div></section>
 
 <div class="wrap">
 <div class="banner" id="banner" role="alert"><span data-t="ban"></span><button id="ulang" data-t="retry"></button></div>
@@ -158,8 +161,8 @@ var API="https://robinhoodchain.blockscout.com/api/v2",EXP="https://robinhoodcha
 var L=(navigator.language||"id").slice(0,2)==="en"?"en":"id",nf,cf,n6,usd;
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var T={id:{n1:"Ringkasan",ds:"Terendah / tertinggi",skip:"Lewati ke konten",disc:"Sedotan adalah proyek komunitas, bukan situs resmi Robinhood. Sedotan tidak pernah meminta seed phrase, private key, atau koneksi wallet.",srcA:"Sumber: Blockscout, layanan pihak ketiga. Data bisa tertunda beberapa detik sampai menit.",upd:"Diperbarui",nup:"belum ada pembaruan",na:"Data belum tersedia",naH:"Gagal memuat dari Blockscout",naS:"Blockscout tidak menyediakan angka ini saat ini",c9:"Nomor blok terbaru",c9h:"dari daftar blok terbaru",c4d:"selisih dengan nomor blok terbaru: ",lg1:"Transaksi per hari",lg2:"Rata-rata 7 hari",empty:"Belum ada data untuk ditampilkan.",aem:"Alamat ditemukan, tetapi belum ada aktivitas tercatat.",sN:"Belum tersedia dari sumber ini",sNh:"Metrik ini butuh layanan pengindeksan khusus. Sedotan tidak menampilkan angka perkiraan.",naB:"Belum tersedia",na1:"Wallet aktif",na1d:"Jumlah alamat yang bertransaksi dalam periode tertentu. Perlu menghitung ulang riwayat transaksi lewat layanan pengindeksan.",na2:"Wallet baru per hari",na2d:"Alamat yang pertama kali bertransaksi tiap hari. Perlu data riwayat per alamat yang tidak ada di ringkasan Blockscout.",na3:"Protokol paling ramai",na3d:"Peringkat kontrak berdasarkan aktivitas. Perlu pengindeksan dan daftar kontrak yang sudah diverifikasi.",q4:"Mengapa total blok berbeda dengan nomor blok terbaru?",a4:"Total blok adalah penghitung Blockscout yang diperbarui berkala, sedangkan nomor blok terbaru diambil dari blok yang baru masuk. Keduanya bisa berbeda bila penghitung belum diperbarui atau pengindeksan Blockscout tertinggal.",n2:"Grafik",n3:"Aktivitas",n4:"Cari alamat",n5:"Tentang",lw:"Menghubungkan…",lo:"Terhubung ke Blockscout",lf:"Blockscout tidak terjangkau",
-h1:"Denyut <em>Robinhood Chain</em> dalam satu layar.",sub:"Pantau transaksi, alamat, dan blok terbaru dari data publik. Tanpa login dan tanpa koneksi wallet.",cta:"Lihat data langsung",
-ban:"Data langsung tidak bisa dimuat saat ini.",retry:"Coba lagi",s1:"Ringkasan jaringan",s1h:"Angka diperbarui otomatis setiap 30 detik.",
+h1:"Data chain,<br>mengalir dengan jelas.",sub:"Dashboard publik yang ringan untuk melihat aktivitas jaringan. Tanpa login dan tanpa menghubungkan wallet.",cta:"Lihat data langsung",
+ban:"Data langsung tidak bisa dimuat saat ini.",retry:"Coba lagi",s1:"Ringkasan jaringan <span class=\"mint\">— data dari Blockscout</span>",s1h:"Angka diperbarui otomatis setiap 30 detik.",
 c1:"Transaksi hari ini",c1h:"dihitung hari ini menurut Blockscout (umumnya UTC)",c2:"Total transaksi",c2h:"sejak chain dimulai",c3:"Total alamat",c3h:"semua alamat yang pernah muncul, bukan wallet aktif",c4:"Total blok (penghitung)",c4h:"penghitung Blockscout, bisa berbeda dari nomor blok terbaru",c5:"Harga gas rata-rata",c5h:"biaya transaksi saat ini",c6:"Waktu antar blok",c6h:"rata-rata",c7:"Harga ETH",h24:"dalam 24 jam",c8:"Kepadatan jaringan",c8h:"seberapa penuh jaringan",
 s2:"Transaksi per hari",s2h:"Transaksi per hari dengan garis rata-rata 7 hari. Tanggal memakai UTC (WIB = UTC+7). Hari ini belum dihitung karena belum lengkap.",d7:"7 hari",d14:"14 hari",d30:"30 hari",ca:"Diagram batang transaksi per hari",tu:"transaksi",
 s3:"Blok terbaru",s3h:"Blok yang baru saja ditambahkan ke chain.",cb:"Blok",ct:"Waktu",cx:"Transaksi",
@@ -171,8 +174,8 @@ q1:"Apakah Sedotan butuh wallet atau login?",a1:"Tidak. Sedotan hanya membaca da
 foot:"Sedotan menampilkan data publik Robinhood Chain dari <a href=\"https://robinhoodchain.blockscout.com\" target=\"_blank\" rel=\"noopener\">Blockscout</a> dan bukan nasihat keuangan. Proyek komunitas, bukan situs resmi Robinhood.",
 s_:" dtk lalu",m_:" mnt lalu",h_:" jam lalu",sec:" dtk"},
 en:{n1:"Overview",ds:"Lowest / highest",skip:"Skip to content",disc:"Sedotan is a community project, not an official Robinhood site. It never asks for a seed phrase, a private key, or a wallet connection.",srcA:"Source: Blockscout, a third-party service. Data can lag by seconds to minutes.",upd:"Updated",nup:"no update yet",na:"Data not available",naH:"Could not load from Blockscout",naS:"Blockscout does not provide this figure right now",c9:"Latest block number",c9h:"from the latest blocks list",c4d:"gap to the latest block number: ",lg1:"Transactions per day",lg2:"7-day average",empty:"No data to show yet.",aem:"Address found, but no activity has been recorded.",sN:"Not available from this source",sNh:"These metrics need a dedicated indexing service. Sedotan does not show estimated numbers.",naB:"Not available",na1:"Active wallets",na1d:"Number of addresses transacting in a period. Needs transaction history recomputed through an indexing service.",na2:"New wallets per day",na2d:"Addresses transacting for the first time each day. Needs per-address history that Blockscout’s summary does not include.",na3:"Busiest protocols",na3d:"Ranking of contracts by activity. Needs indexing and a list of verified contracts.",q4:"Why does total blocks differ from the latest block number?",a4:"Total blocks is a Blockscout counter that updates periodically, while the latest block number comes from the newest blocks. They can differ if the counter has not updated or Blockscout indexing is behind.",n2:"Chart",n3:"Activity",n4:"Search",n5:"About",lw:"Connecting…",lo:"Connected to Blockscout",lf:"Blockscout unreachable",
-h1:"The pulse of <em>Robinhood Chain</em> on one screen.",sub:"Follow transactions, addresses, and new blocks from public data. No login and no wallet connection.",cta:"See live data",
-ban:"Live data can’t be loaded right now.",retry:"Try again",s1:"Network overview",s1h:"Numbers refresh every 30 seconds.",
+h1:"Chain data,<br>flowing clearly.",sub:"A lightweight public dashboard to follow network activity. No login and no wallet connection.",cta:"See live data",
+ban:"Live data can’t be loaded right now.",retry:"Try again",s1:"Network overview <span class=\"mint\">— data from Blockscout</span>",s1h:"Numbers refresh every 30 seconds.",
 c1:"Transactions today",c1h:"counted today by Blockscout (usually UTC)",c2:"Total transactions",c2h:"since the chain began",c3:"Total addresses",c3h:"all addresses ever seen, not active wallets",c4:"Total blocks (counter)",c4h:"Blockscout counter, may differ from the latest block number",c5:"Average gas price",c5h:"current transaction cost",c6:"Block time",c6h:"average",c7:"ETH price",h24:"in 24h",c8:"Network usage",c8h:"how full the network is",
 s2:"Transactions per day",s2h:"Transactions per day with a 7-day average line. Dates use UTC (Jakarta = UTC+7). Today is not counted yet because it is incomplete.",d7:"7 days",d14:"14 days",d30:"30 days",ca:"Bar chart of transactions per day",tu:"transactions",
 s3:"Latest blocks",s3h:"Blocks just added to the chain.",cb:"Block",ct:"Time",cx:"Transactions",
@@ -277,7 +280,7 @@ document.addEventListener("click",function(e){var c=e.target.classList;if(!c)ret
 $("lang").onclick=function(){L=L==="id"?"en":"id";setLoc();applyStatic();buildCards();setLive(live);drawChart();rB();rX();rK();restamp();$("res").innerHTML=""};
 function muat(){loadStats();loadChart();loadBlocks();loadTx();loadTok()}
 $("ulang").onclick=muat;
-setLoc();applyStatic();buildCards();setLive(null);drawChart();rB();rX();rK();strip();muat();
+setLoc();applyStatic();buildCards();setLive(null);if(reduce)document.querySelectorAll(".art circle").forEach(function(c){c.remove()});drawChart();rB();rX();rK();strip();muat();
 setInterval(function(){if(!document.hidden)loadStats()},30000);setInterval(function(){if(!document.hidden){loadBlocks();loadTx()}},15000);setInterval(function(){if(!document.hidden)loadTok()},120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)muat()});
 })();
 </script>
