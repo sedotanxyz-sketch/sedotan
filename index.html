@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sedotan – Pelacak aktivitas Robinhood Chain</title>
-<meta name="description" content="Pantau aktivitas Robinhood Chain secara langsung. Tanpa login, tanpa wallet.">
+<title>Sedotan – Robinhood Chain activity tracker</title>
+<meta name="description" content="Follow Robinhood Chain activity from public data. No login, no wallet.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071F20'/%3E%3Cpath d='M5 24H11V16L18 9H26' fill='none' stroke='%238FF3C4' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Sedotan – Robinhood Chain tracker">
 <meta property="og:description" content="Live Robinhood Chain activity. No login, no wallet.">
@@ -83,8 +83,8 @@ input{flex:1 1 280px;font:inherit;color:var(--ink);background:var(--bg);border:1
 .res dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
 .err{color:var(--err)}
 footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0;color:var(--mute);font-size:14px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
+.rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}
+.rv.in{opacity:1;transform:none;filter:none}
 @media (max-width:640px){.row{grid-template-columns:1fr 1fr!important}.hero{padding-top:56px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 .brand{display:flex;align-items:center;gap:9px}
@@ -127,15 +127,67 @@ td a{color:var(--acc);font-weight:600;text-decoration:none}td a:hover{text-decor
 @keyframes b4{0%,100%{transform:scaleY(.3)}35%,70%{transform:scaleY(1)}}
 .mint{color:var(--acc)}
 @media (min-width:860px){.hc{grid-template-columns:1.05fr 1fr;padding:54px 50px}}
+[hidden]{display:none!important}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orbs{position:absolute;inset:0;transform:translateY(calc(var(--sy,0)*-.12px))}
+.orbs i{position:absolute;border-radius:50%;filter:blur(90px);animation:orb 24s ease-in-out infinite alternate}
+.o1{width:540px;height:540px;background:var(--g1);top:2%;left:-10%}
+.o2{width:480px;height:480px;background:var(--g2);top:38%;right:-12%;animation-duration:30s;animation-delay:-8s}
+.o3{width:560px;height:560px;background:rgba(52,211,153,.12);top:78%;left:28%;animation-duration:36s;animation-delay:-15s}
+@keyframes orb{50%{transform:translate(70px,-50px) scale(1.18)}100%{transform:translate(-40px,40px) scale(.95)}}
+.gridbg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.3;-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 15%,#000,transparent);mask-image:radial-gradient(ellipse 80% 60% at 50% 15%,#000,transparent);animation:gp 30s linear infinite}
+@keyframes gp{to{background-position:0 56px,56px 0}}
+#bgc{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.nav{transition:box-shadow .3s}.nav.scr{box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.nav a.l.on{color:var(--acc)}
+.ctl{align-items:center}
+.burger{display:none;flex-direction:column;justify-content:center;gap:5px;width:42px;height:38px;padding:0 11px}
+.burger span{display:block;height:2px;background:var(--ink);border-radius:2px;transition:transform .28s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:760px){
+ .nav .wrap{flex-wrap:nowrap;position:relative}
+ .burger{display:inline-flex}
+ .links{position:absolute;left:0;right:0;top:100%;order:0;width:auto;flex-direction:column;gap:2px;padding:10px 14px 16px;overflow:visible;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);border-radius:0 0 18px 18px;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .25s,visibility .25s}
+ .links.open{opacity:1;visibility:visible;transform:none}
+ .links a.l{font-size:17px;padding:13px 12px}
+ .ctl{margin-left:auto}
+}
+.ht>*{opacity:0;animation:up .85s cubic-bezier(.2,.8,.2,1) forwards}
+.ht>:nth-child(2){animation-delay:.08s}.ht>:nth-child(3){animation-delay:.16s}.ht>:nth-child(4){animation-delay:.24s}.ht>:nth-child(5){animation-delay:.32s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.art{transform:translateY(calc(var(--sy,0)*-.05px))}
+h2{position:relative}
+.rv h2::after{content:"";display:block;height:3px;width:0;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--acc),transparent);transition:width .9s .25s ease}
+.rv.in h2::after{width:64px}
+.rv:not(.in) .grid>.card,.rv:not(.in) .na3>.card{opacity:0}
+.rv.in .grid>.card,.rv.in .na3>.card{animation:pop .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k,0)*80ms)}
+@keyframes pop{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.bar{animation-play-state:paused}.rv.in .bar{animation-play-state:running}
+.card{background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(6px)}
+.ft{border-top:1px solid var(--line);margin-top:56px;padding:46px 0 26px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--panel) 65%,transparent));color:var(--mute);font-size:15px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+.fg h3{font:600 12px Sora,sans-serif;text-transform:uppercase;letter-spacing:.09em;color:var(--mute);margin:0 0 12px}
+.fg a:not(.brand){display:block;color:var(--ink);text-decoration:none;padding:4px 0;transition:color .2s,transform .2s}
+.fg a:not(.brand):hover{color:var(--acc);transform:translateX(3px)}
+.fg a[target="_blank"]::after{content:" ↗";font-size:.85em;opacity:.7}
+.fb p{max-width:34ch;margin:12px 0 0}
+.fbar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+.fbar a{color:var(--acc);text-decoration:none}
+@media (max-width:760px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.ht>*,.rv .grid>.card,.rv .na3>.card{opacity:1!important}.rv{filter:none}.dot{display:none}}
 </style>
 </head>
 <body>
-<noscript><p class="strip" style="padding:12px 20px">Sedotan membutuhkan JavaScript untuk menampilkan data. / Sedotan needs JavaScript to show data.</p></noscript>
+<div class="prog" id="prog"></div><div class="bg" aria-hidden="true"><div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div><div class="gridbg"></div><canvas id="bgc"></canvas></div>
+<noscript><p class="strip" style="padding:12px 20px">Sedotan needs JavaScript to show data.</p></noscript>
 <a class="skip" href="#atas" data-t="skip"></a>
-<header class="nav"><div class="wrap"><a class="brand" href="#atas"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25H10V16L17 9H26" fill="none" stroke="var(--acc)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="9" r="2.2" fill="var(--ink)"/></svg>Sedotan</a><nav class="links" aria-label="Menu"><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><button class="lang" id="lang" aria-label="Language">EN</button><button id="tema" aria-label="Theme">◐</button></div></div></header>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="#atas"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25H10V16L17 9H26" fill="none" stroke="var(--acc)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="9" r="2.2" fill="var(--ink)"/></svg>Sedotan</a><nav class="links" id="menu" aria-label="Main"><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><button id="tema" aria-label="Toggle theme">◐</button><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div></header>
 
 <main id="atas" tabindex="-1">
-<section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt">Menghubungkan…</b></span><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 430 300" aria-hidden="true"><defs><mask id="tm" maskUnits="userSpaceOnUse" x="0" y="0" width="430" height="300"><rect width="430" height="300" fill="#fff"/><path d="M24 262H112V194L198 108H298" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M24 262H112V194L198 108H298" fill="none" stroke="var(--acc)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" mask="url(#tm)"/><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="0s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="-1.33s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="-2.66s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><g class="bars4"><line x1="338" y1="272" x2="338" y2="232" style="--n:0"/><line x1="362" y1="272" x2="362" y2="192" style="--n:1"/><line x1="386" y1="272" x2="386" y2="147" style="--n:2"/><line x1="410" y1="272" x2="410" y2="97" style="--n:3"/></g></svg></div></div></section>
+<section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt">Connecting…</b></span><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 430 300" aria-hidden="true"><defs><mask id="tm" maskUnits="userSpaceOnUse" x="0" y="0" width="430" height="300"><rect width="430" height="300" fill="#fff"/><path d="M24 262H112V194L198 108H298" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M24 262H112V194L198 108H298" fill="none" stroke="var(--acc)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" mask="url(#tm)"/><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="0s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="-1.33s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="-2.66s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><g class="bars4"><line x1="338" y1="272" x2="338" y2="232" style="--n:0"/><line x1="362" y1="272" x2="362" y2="192" style="--n:1"/><line x1="386" y1="272" x2="386" y2="147" style="--n:2"/><line x1="410" y1="272" x2="410" y2="97" style="--n:3"/></g></svg></div></div></section>
 
 <div class="wrap">
 <div class="banner" id="banner" role="alert"><span data-t="ban"></span><button id="ulang" data-t="retry"></button></div>
@@ -153,27 +205,15 @@ td a{color:var(--acc);font-weight:600;text-decoration:none}td a:hover{text-decor
 </div>
 </main>
 
-<footer><div class="wrap" data-t="foot"></div></footer>
+<footer class="ft"><div class="wrap"><div class="fg"><div class="fb"><a class="brand" href="#atas"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25H10V16L17 9H26" fill="none" stroke="var(--acc)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="9" r="2.2" fill="var(--ink)"/></svg>Sedotan</a><p data-t="fAbout"></p></div><div><h3 data-t="fNav"></h3><a href="#ringkasan" data-t="n1"></a><a href="#grafik" data-t="n2"></a><a href="#aktivitas" data-t="n3"></a><a href="#cari" data-t="n4"></a><a href="#tentang" data-t="n5"></a></div><div><h3 data-t="fRes"></h3><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" data-t="fExp"></a><a href="https://docs.robinhood.com/chain" target="_blank" rel="noopener" data-t="fDoc"></a></div><div><h3 data-t="fSoc"></h3><a id="lx" href="#" target="_blank" rel="noopener" hidden>X</a><a href="https://github.com/sedotanxyz-sketch/sedotan" target="_blank" rel="noopener" data-t="fGh"></a></div></div><div class="fbar"><span data-t="foot"></span><a href="#atas" data-t="fTop"></a></div></div></footer>
 
 <script>
 (function(){
 var API="https://robinhoodchain.blockscout.com/api/v2",EXP="https://robinhoodchain.blockscout.com";
-var L=(navigator.language||"id").slice(0,2)==="en"?"en":"id",nf,cf,n6,usd;
+var LINKS={x:""}; /* paste your X profile link here, for example https://x.com/yourname */
+var L="en",nf,cf,n6,usd;
 var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var T={id:{n1:"Ringkasan",ds:"Terendah / tertinggi",skip:"Lewati ke konten",disc:"Sedotan adalah proyek komunitas, bukan situs resmi Robinhood. Sedotan tidak pernah meminta seed phrase, private key, atau koneksi wallet.",srcA:"Sumber: Blockscout, layanan pihak ketiga. Data bisa tertunda beberapa detik sampai menit.",upd:"Diperbarui",nup:"belum ada pembaruan",na:"Data belum tersedia",naH:"Gagal memuat dari Blockscout",naS:"Blockscout tidak menyediakan angka ini saat ini",c9:"Nomor blok terbaru",c9h:"dari daftar blok terbaru",c4d:"selisih dengan nomor blok terbaru: ",lg1:"Transaksi per hari",lg2:"Rata-rata 7 hari",empty:"Belum ada data untuk ditampilkan.",aem:"Alamat ditemukan, tetapi belum ada aktivitas tercatat.",sN:"Belum tersedia dari sumber ini",sNh:"Metrik ini butuh layanan pengindeksan khusus. Sedotan tidak menampilkan angka perkiraan.",naB:"Belum tersedia",na1:"Wallet aktif",na1d:"Jumlah alamat yang bertransaksi dalam periode tertentu. Perlu menghitung ulang riwayat transaksi lewat layanan pengindeksan.",na2:"Wallet baru per hari",na2d:"Alamat yang pertama kali bertransaksi tiap hari. Perlu data riwayat per alamat yang tidak ada di ringkasan Blockscout.",na3:"Protokol paling ramai",na3d:"Peringkat kontrak berdasarkan aktivitas. Perlu pengindeksan dan daftar kontrak yang sudah diverifikasi.",q4:"Mengapa total blok berbeda dengan nomor blok terbaru?",a4:"Total blok adalah penghitung Blockscout yang diperbarui berkala, sedangkan nomor blok terbaru diambil dari blok yang baru masuk. Keduanya bisa berbeda bila penghitung belum diperbarui atau pengindeksan Blockscout tertinggal.",n2:"Grafik",n3:"Aktivitas",n4:"Cari alamat",n5:"Tentang",lw:"Menghubungkan…",lo:"Terhubung ke Blockscout",lf:"Blockscout tidak terjangkau",
-h1:"Data chain,<br>mengalir dengan jelas.",sub:"Dashboard publik yang ringan untuk melihat aktivitas jaringan. Tanpa login dan tanpa menghubungkan wallet.",cta:"Lihat data langsung",
-ban:"Data langsung tidak bisa dimuat saat ini.",retry:"Coba lagi",s1:"Ringkasan jaringan <span class=\"mint\">— data dari Blockscout</span>",s1h:"Angka diperbarui otomatis setiap 30 detik.",
-c1:"Transaksi hari ini",c1h:"dihitung hari ini menurut Blockscout (umumnya UTC)",c2:"Total transaksi",c2h:"sejak chain dimulai",c3:"Total alamat",c3h:"semua alamat yang pernah muncul, bukan wallet aktif",c4:"Total blok (penghitung)",c4h:"penghitung Blockscout, bisa berbeda dari nomor blok terbaru",c5:"Harga gas rata-rata",c5h:"biaya transaksi saat ini",c6:"Waktu antar blok",c6h:"rata-rata",c7:"Harga ETH",h24:"dalam 24 jam",c8:"Kepadatan jaringan",c8h:"seberapa penuh jaringan",
-s2:"Transaksi per hari",s2h:"Transaksi per hari dengan garis rata-rata 7 hari. Tanggal memakai UTC (WIB = UTC+7). Hari ini belum dihitung karena belum lengkap.",d7:"7 hari",d14:"14 hari",d30:"30 hari",ca:"Diagram batang transaksi per hari",tu:"transaksi",
-s3:"Blok terbaru",s3h:"Blok yang baru saja ditambahkan ke chain.",cb:"Blok",ct:"Waktu",cx:"Transaksi",
-s4:"Transaksi terbaru",s4h:"Transaksi yang baru saja dikonfirmasi.",ch:"Hash",cm:"Metode",cv:"Nilai",
-s5:"Daftar token",s5h:"Daftar token ERC-20 dari Blockscout.",ck:"Token",cho:"Pemegang",ty:"Jenis",load:"Memuat…",fail:"Tidak bisa dimuat saat ini.",
-s6:"Cari alamat",s6h:"Tempel alamat wallet atau kontrak (diawali 0x) untuk melihat ringkasannya.",ph:"0x…",btn:"Cari",bad:"Alamat tidak valid. Alamat diawali 0x lalu 40 karakter angka atau huruf a sampai f.",srch:"Mencari…",wl:"Wallet",ko:"Kontrak",bal:"Saldo",trx:"Transaksi",tt:"Transfer token",more:"Lihat detail lengkap di Blockscout",n404:"Alamat tidak ditemukan atau belum pernah muncul di chain.",afail:"Data alamat tidak bisa dimuat saat ini.",
-s7:"Apa itu Robinhood Chain?",ab:"Robinhood Chain adalah jaringan Layer 2 di atas Ethereum, dibangun dengan teknologi Arbitrum dan difokuskan pada aset dunia nyata seperti saham yang dijadikan token. Jaringan utamanya (mainnet) mulai aktif pada 1 Juli 2026, dengan ETH sebagai token biaya.",
-q1:"Apakah Sedotan butuh wallet atau login?",a1:"Tidak. Sedotan hanya membaca data publik, jadi tidak ada yang perlu disambungkan dan tidak ada dana yang bisa hilang.",q2:"Dari mana datanya?",a2:"Dari Blockscout, penjelajah publik Robinhood Chain. Angka bisa sedikit berbeda dari sumber lain.",q3:"Apakah ini nasihat keuangan?",a3:"Bukan. Sedotan hanya menampilkan data dan tidak merekomendasikan apa pun.",
-foot:"Sedotan menampilkan data publik Robinhood Chain dari <a href=\"https://robinhoodchain.blockscout.com\" target=\"_blank\" rel=\"noopener\">Blockscout</a> dan bukan nasihat keuangan. Proyek komunitas, bukan situs resmi Robinhood.",
-s_:" dtk lalu",m_:" mnt lalu",h_:" jam lalu",sec:" dtk"},
-en:{n1:"Overview",ds:"Lowest / highest",skip:"Skip to content",disc:"Sedotan is a community project, not an official Robinhood site. It never asks for a seed phrase, a private key, or a wallet connection.",srcA:"Source: Blockscout, a third-party service. Data can lag by seconds to minutes.",upd:"Updated",nup:"no update yet",na:"Data not available",naH:"Could not load from Blockscout",naS:"Blockscout does not provide this figure right now",c9:"Latest block number",c9h:"from the latest blocks list",c4d:"gap to the latest block number: ",lg1:"Transactions per day",lg2:"7-day average",empty:"No data to show yet.",aem:"Address found, but no activity has been recorded.",sN:"Not available from this source",sNh:"These metrics need a dedicated indexing service. Sedotan does not show estimated numbers.",naB:"Not available",na1:"Active wallets",na1d:"Number of addresses transacting in a period. Needs transaction history recomputed through an indexing service.",na2:"New wallets per day",na2d:"Addresses transacting for the first time each day. Needs per-address history that Blockscout’s summary does not include.",na3:"Busiest protocols",na3d:"Ranking of contracts by activity. Needs indexing and a list of verified contracts.",q4:"Why does total blocks differ from the latest block number?",a4:"Total blocks is a Blockscout counter that updates periodically, while the latest block number comes from the newest blocks. They can differ if the counter has not updated or Blockscout indexing is behind.",n2:"Chart",n3:"Activity",n4:"Search",n5:"About",lw:"Connecting…",lo:"Connected to Blockscout",lf:"Blockscout unreachable",
+var T={en:{n1:"Overview",fAbout:"A community tracker for public Robinhood Chain data. Read-only, no wallet needed.",fNav:"Explore",fRes:"Resources",fSoc:"Community",fExp:"Blockscout explorer",fDoc:"Robinhood Chain docs",fGh:"GitHub",fTop:"Back to top",ds:"Lowest / highest",skip:"Skip to content",disc:"Sedotan is a community project, not an official Robinhood site. It never asks for a seed phrase, a private key, or a wallet connection.",srcA:"Source: Blockscout, a third-party service. Data can lag by seconds to minutes.",upd:"Updated",nup:"no update yet",na:"Data not available",naH:"Could not load from Blockscout",naS:"Blockscout does not provide this figure right now",c9:"Latest block number",c9h:"from the latest blocks list",c4d:"gap to the latest block number: ",lg1:"Transactions per day",lg2:"7-day average",empty:"No data to show yet.",aem:"Address found, but no activity has been recorded.",sN:"Not available from this source",sNh:"These metrics need a dedicated indexing service. Sedotan does not show estimated numbers.",naB:"Not available",na1:"Active wallets",na1d:"Number of addresses transacting in a period. Needs transaction history recomputed through an indexing service.",na2:"New wallets per day",na2d:"Addresses transacting for the first time each day. Needs per-address history that Blockscout’s summary does not include.",na3:"Busiest protocols",na3d:"Ranking of contracts by activity. Needs indexing and a list of verified contracts.",q4:"Why does total blocks differ from the latest block number?",a4:"Total blocks is a Blockscout counter that updates periodically, while the latest block number comes from the newest blocks. They can differ if the counter has not updated or Blockscout indexing is behind.",n2:"Chart",n3:"Activity",n4:"Search",n5:"About",lw:"Connecting…",lo:"Connected to Blockscout",lf:"Blockscout unreachable",
 h1:"Chain data,<br>flowing clearly.",sub:"A lightweight public dashboard to follow network activity. No login and no wallet connection.",cta:"See live data",
 ban:"Live data can’t be loaded right now.",retry:"Try again",s1:"Network overview <span class=\"mint\">— data from Blockscout</span>",s1h:"Numbers refresh every 30 seconds.",
 c1:"Transactions today",c1h:"counted today by Blockscout (usually UTC)",c2:"Total transactions",c2h:"since the chain began",c3:"Total addresses",c3h:"all addresses ever seen, not active wallets",c4:"Total blocks (counter)",c4h:"Blockscout counter, may differ from the latest block number",c5:"Average gas price",c5h:"current transaction cost",c6:"Block time",c6h:"average",c7:"ETH price",h24:"in 24h",c8:"Network usage",c8h:"how full the network is",
@@ -184,7 +224,7 @@ s5:"Token list",s5h:"ERC-20 tokens listed by Blockscout.",ck:"Token",cho:"Holder
 s6:"Search an address",s6h:"Paste a wallet or contract address (starts with 0x) to see its summary.",ph:"0x…",btn:"Search",bad:"Invalid address. It starts with 0x followed by 40 characters (digits or letters a to f).",srch:"Searching…",wl:"Wallet",ko:"Contract",bal:"Balance",trx:"Transactions",tt:"Token transfers",more:"See full details on Blockscout",n404:"Address not found or has never appeared on the chain.",afail:"Address data can’t be loaded right now.",
 s7:"What is Robinhood Chain?",ab:"Robinhood Chain is a Layer 2 network on top of Ethereum, built with Arbitrum technology and focused on real-world assets such as tokenized stocks. Its mainnet went live on July 1, 2026, with ETH as the fee token.",
 q1:"Does Sedotan need a wallet or login?",a1:"No. Sedotan only reads public data, so nothing needs connecting and no funds can be lost.",q2:"Where does the data come from?",a2:"From Blockscout, the public explorer of Robinhood Chain. Figures may differ slightly from other sources.",q3:"Is this financial advice?",a3:"No. Sedotan only shows data and does not recommend anything.",
-foot:"Sedotan shows public Robinhood Chain data from <a href=\"https://robinhoodchain.blockscout.com\" target=\"_blank\" rel=\"noopener\">Blockscout</a> and is not financial advice. A community project, not an official Robinhood site.",
+foot:"Not financial advice. A community project, not an official Robinhood site. Data from Blockscout can lag.",
 s_:"s ago",m_:"m ago",h_:"h ago",sec:" s"}};
 function t(k){return T[L][k]}
 function setLoc(){var c=L==="id"?"id-ID":"en-US";nf=new Intl.NumberFormat(c);cf=new Intl.NumberFormat(c,{notation:"compact",maximumFractionDigits:1});n6=new Intl.NumberFormat(c,{maximumFractionDigits:6});usd=new Intl.NumberFormat(c,{style:"currency",currency:"USD"})}
@@ -192,7 +232,7 @@ function dec(n,d){var s=n.toFixed(d);return L==="id"?s.replace(".",","):s}
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function get(p){return fetch(API+p).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function applyStatic(){document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=t(e.dataset.t)});document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=t(e.dataset.p)});document.documentElement.lang=L;$("lang").textContent=L==="id"?"EN":"ID"}
+function applyStatic(){document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=t(e.dataset.t)});document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=t(e.dataset.p)});document.documentElement.lang=L}
 
 $("tema").onclick=function(){var d=document.documentElement;d.dataset.theme=d.dataset.theme==="light"?"dark":"light"};
 var rv=document.querySelectorAll(".rv");
@@ -226,7 +266,7 @@ function refresh(anim){defs.forEach(function(d,i){var el=nums[i],v=NaN,src=d[4];
     var h="";try{h=typeof d[3]==="function"?d[3](S):t(d[3])}catch(e){}hints[i].textContent=h}
   else if(failed||loaded){el.classList.remove("sk");el.classList.add("na");el.textContent=t("na");hints[i].textContent=failed?t("naH"):t("naS")}})}
 function buildCards(){$("cards").innerHTML=defs.map(function(d){return'<div class="card"><small>'+t(d[0])+'</small><span class="num sk">0</span><span class="t">'+(typeof d[3]==="function"?"":t(d[3]))+'</span></div>'}).join("");
-  nums=document.querySelectorAll("#cards .num");hints=document.querySelectorAll("#cards .t");refresh(false)}
+  nums=document.querySelectorAll("#cards .num");hints=document.querySelectorAll("#cards .t");kidx();refresh(false)}
 function setLive(ok){live=ok;$("live").className="live"+(ok===null?"":ok?" on":" off");$("liveTxt").textContent=ok===null?t("lw"):ok?t("lo"):t("lf");$("banner").classList.toggle("show",ok===false)}
 function loadStats(){return get("/stats").then(function(j){S=j;sFail=false;refresh(true);setLive(true);stamp("u1")}).catch(function(){sFail=true;refresh(false);setLive(false)})}
 function msg(k,retry){return'<p class="msg">'+t(k)+(retry?' <button class="rt" type="button">'+t("retry")+'</button>':"")+'</p>'}
@@ -277,11 +317,43 @@ function search(){var a=$("a").value.trim(),r=$("res");
 $("f").onsubmit=function(e){e.preventDefault();search()};
 document.addEventListener("click",function(e){var c=e.target.classList;if(!c)return;if(c.contains("rt"))muat();if(c.contains("rs"))search()});
 
-$("lang").onclick=function(){L=L==="id"?"en":"id";setLoc();applyStatic();buildCards();setLive(live);drawChart();rB();rX();rK();restamp();$("res").innerHTML=""};
 function muat(){loadStats();loadChart();loadBlocks();loadTx();loadTok()}
 $("ulang").onclick=muat;
 setLoc();applyStatic();buildCards();setLive(null);if(reduce)document.querySelectorAll(".art circle").forEach(function(c){c.remove()});drawChart();rB();rX();rK();strip();muat();
 setInterval(function(){if(!document.hidden)loadStats()},30000);setInterval(function(){if(!document.hidden){loadBlocks();loadTx()}},15000);setInterval(function(){if(!document.hidden)loadTok()},120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)muat()});
+
+/* efek halaman: menu, gulir, latar */
+function kidx(){document.querySelectorAll(".grid,.na3").forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){c.style.setProperty("--k",i)})})}
+kidx();
+var nav=$("nav"),bur=$("burger"),menu=$("menu");
+function setMenu(o){menu.classList.toggle("open",o);bur.setAttribute("aria-expanded",o);bur.setAttribute("aria-label",o?"Close menu":"Open menu")}
+bur.onclick=function(){setMenu(!menu.classList.contains("open"))};
+menu.addEventListener("click",function(e){if(e.target.tagName==="A")setMenu(false)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);bur.focus()}});
+document.addEventListener("click",function(e){if(menu.classList.contains("open")&&!nav.contains(e.target))setMenu(false)});
+window.addEventListener("resize",function(){if(window.innerWidth>760)setMenu(false)});
+var tick=false;
+function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){var y=window.scrollY||0,h=document.documentElement.scrollHeight-window.innerHeight;
+  $("prog").style.transform="scaleX("+(h>0?Math.min(1,y/h):0)+")";nav.classList.toggle("scr",y>10);
+  if(!reduce)document.documentElement.style.setProperty("--sy",y);tick=false})}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+var links=document.querySelectorAll(".links a.l");
+if("IntersectionObserver" in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-45% 0px -50% 0px"});
+  ["ringkasan","grafik","aktivitas","cari","tentang"].forEach(function(i){var el=$(i);if(el)so.observe(el)})}
+if(LINKS.x){var lx=$("lx");lx.href=LINKS.x;lx.hidden=false}
+var cv=$("bgc"),cx=cv.getContext&&cv.getContext("2d"),P=[],CW=0,CH=0,col="94,234,212",run=false;
+function colr(){var c=(getComputedStyle(document.documentElement).getPropertyValue("--acc")||"").trim(),m=/^#([0-9a-f]{6})$/i.exec(c);if(m){var v=parseInt(m[1],16);col=(v>>16)+","+(v>>8&255)+","+(v&255)}}
+function sz(){var d=Math.min(window.devicePixelRatio||1,2);CW=cv.clientWidth;CH=cv.clientHeight;cv.width=CW*d;cv.height=CH*d;cx.setTransform(d,0,0,d,0,0);
+  var n=Math.round(Math.min(46,CW*CH/24000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*CW,y:Math.random()*CH,vx:(Math.random()-.5)*.22,vy:-(.12+Math.random()*.32),r:1+Math.random()*1.7})}
+function draw(){cx.clearRect(0,0,CW,CH);
+  for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.y<-6){p.y=CH+6;p.x=Math.random()*CW}if(p.x<-6)p.x=CW+6;if(p.x>CW+6)p.x=-6;
+    for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,dd=Math.sqrt(dx*dx+dy*dy);if(dd<130){cx.strokeStyle="rgba("+col+","+((1-dd/130)*.22)+")";cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke()}}
+    cx.fillStyle="rgba("+col+",.6)";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill()}}
+function loop(){if(document.hidden||reduce){run=false;return}draw();requestAnimationFrame(loop)}
+if(cx){colr();sz();draw();window.addEventListener("resize",function(){sz();draw()});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&!reduce&&!run){run=true;loop()}});
+  $("tema").addEventListener("click",function(){setTimeout(function(){colr();draw()},0)});
+  if(!reduce){run=true;loop()}}
 })();
 </script>
 </body>
