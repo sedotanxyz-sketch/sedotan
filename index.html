@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sedotan – Robinhood Chain activity tracker</title>
 <meta name="description" content="Follow Robinhood Chain activity from public data. No login, no wallet.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071F20'/%3E%3Cpath d='M5 24H11V16L18 9H26' fill='none' stroke='%238FF3C4' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2304131B'/%3E%3Cpath d='M7 27V14.5C7 10.4 10 8 14 8H22' fill='none' stroke='%235CE1E6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M25.6 12.2c0 0-3 3.3-3 5.3a3 3 0 0 0 6 0c0-2-3-5.3-3-5.3z' fill='%236BB8FF'/%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Sedotan – Robinhood Chain tracker">
 <meta property="og:description" content="Live Robinhood Chain activity. No login, no wallet.">
 <meta property="og:image" content="https://sedotanxyz-sketch.github.io/sedotan/og.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#061819"><meta property="og:url" content="https://sedotanxyz-sketch.github.io/sedotan/"><link rel="canonical" href="https://sedotanxyz-sketch.github.io/sedotan/">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#04131B"><meta property="og:url" content="https://sedotanxyz-sketch.github.io/sedotan/"><link rel="canonical" href="https://sedotanxyz-sketch.github.io/sedotan/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#061819;--panel:#0B2527;--ink:#E4F5F1;--mute:#8DB5AF;--line:#154041;--acc:#8FF3C4;--acc2:#4CC3E0;--g1:rgba(143,243,196,.16);--g2:rgba(76,195,224,.16);--ok:#4ADE80;--err:#FF9B91;--hov:rgba(143,243,196,.06);
+:root{--bg:#04131B;--panel:#0A2230;--ink:#EAF6F8;--mute:#8FB4BF;--line:#12384A;--acc:#5CE1E6;--acc2:#6BB8FF;--g1:rgba(92,225,230,.18);--g2:rgba(107,184,255,.16);--ok:#4ADE80;--err:#FF9B91;--hov:rgba(92,225,230,.07);--hcg:linear-gradient(165deg,#0C3D52 0%,#08293A 55%,#061D2B 100%);--caus:rgba(255,255,255,.07);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
-:root[data-theme="light"]{--bg:#EAF4F2;--panel:#FFFFFF;--ink:#08201F;--mute:#3F6663;--line:#C4DAD6;--acc:#0A7F73;--acc2:#0E7490;--g1:rgba(10,127,115,.2);--g2:rgba(14,116,144,.16);--ok:#15803D;--err:#B3261E;--hov:rgba(10,127,115,.07);color-scheme:light}
+:root[data-theme="light"]{--bg:#F4F9F8;--panel:#FFFFFF;--ink:#07222E;--mute:#3E6370;--line:#CBE0E6;--acc:#0A7C93;--acc2:#1560BD;--g1:rgba(10,124,147,.18);--g2:rgba(21,96,189,.14);--ok:#15803D;--err:#B3261E;--hov:rgba(10,124,147,.07);--hcg:linear-gradient(165deg,#DDF2F8 0%,#F1FAFC 60%,#FFFFFF 100%);--caus:rgba(10,124,147,.08);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-h1,h2,.brand,.num{font-family:Sora,"Plus Jakarta Sans",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,.brand,.num{font-family:Sora,"DM Sans",system-ui,sans-serif}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
@@ -178,16 +178,87 @@ h2{position:relative}
 .fbar a{color:var(--acc);text-decoration:none}
 @media (max-width:760px){.fg{grid-template-columns:1fr 1fr}.fb{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.ht>*,.rv .grid>.card,.rv .na3>.card{opacity:1!important}.rv{filter:none}.dot{display:none}}
+
+body{font-size:16px;line-height:1.65}
+h1,h2,.brand,.num{font-weight:600}
+h1{font-size:clamp(34px,5.6vw,60px);line-height:1.05;letter-spacing:-.03em}
+h1 em{background:linear-gradient(100deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em}
+.num{font-weight:600}
+.brand{font-size:19px;gap:10px}
+svg.lgo{width:26px;height:26px;flex:none}
+.hc{background:var(--hcg)}
+.gridbg{display:none}
+.o1{background:var(--g1)}.o2{background:var(--g2)}.o3{background:rgba(59,155,255,.11)}
+.bg::after{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 30% at 20% 30%,var(--caus),transparent 70%),radial-gradient(35% 25% at 78% 18%,var(--caus),transparent 70%),radial-gradient(45% 30% at 60% 78%,var(--caus),transparent 70%);animation:caus 28s ease-in-out infinite alternate;transform:translateY(calc(var(--sy,0)*-.06px))}
+@keyframes caus{to{transform:translate(4%,3%) scale(1.08)}}
+.hero{padding:26px 0 14px}
+@media (max-width:859px){.art{max-height:240px}.hc{padding:26px 20px}}
+@media (min-width:860px){.hc{grid-template-columns:1fr 1.05fr;padding:48px 46px}.art{max-width:540px}}
+.rl{stroke-dasharray:1;animation:draw 2.2s .5s cubic-bezier(.3,.7,.2,1) backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+.rf{animation:fin .8s 2.4s backwards,flow 2.4s linear infinite}
+.sf{animation:fin .8s 3.6s backwards,flow 1.7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-62}}
+@keyframes fin{from{opacity:0}}
+.straw{animation:sin 1.5s 1.7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes sin{from{opacity:0;transform:translateY(44px)}}
+.dp{transform-box:fill-box;transform-origin:center;animation:drip 3s var(--d) ease-in infinite;animation-delay:calc(3.8s + var(--d))}
+@keyframes drip{0%{opacity:0;transform:translateY(0) scale(.5)}12%{opacity:1;transform:translateY(4px) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateY(178px) scale(.9)}}
+.rp{transform-box:fill-box;transform-origin:center;animation:rip 2.6s var(--d) ease-out infinite;animation-delay:calc(2.4s + var(--d))}
+@keyframes rip{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3.4)}}
+.wA{animation:wm 7s linear infinite}.wB{animation:wm 11s linear infinite reverse}
+@keyframes wm{to{transform:translateX(-80px)}}
+.hc.off *{animation-play-state:paused!important}
+.wv{height:28px;margin:0 0 16px;overflow:hidden}
+.wv svg{width:100%;height:100%}
+.wv path{fill:none;stroke:var(--acc);stroke-opacity:.55;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.9s cubic-bezier(.2,.8,.2,1)}
+.rv.in .wv path{stroke-dashoffset:0}
+.wv.r svg{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){.wv path{stroke-dashoffset:0}}
+
+.art{overflow:visible}
+@media (max-width:859px){.art{max-height:none;margin:8px -20px -26px;width:calc(100% + 40px)}}
+@media (min-width:860px){.hc{padding-bottom:64px}.art{align-self:end;margin:0 -46px -64px 0;width:calc(100% + 46px);max-width:none}}
+.wB{animation-name:wmb}
+@keyframes wmb{to{transform:translateX(-96px)}}
+#bgc{opacity:.4}
+:root[data-theme="light"] .art .rl:nth-of-type(1){stroke-opacity:.34}
+:root[data-theme="light"] .art .rl:nth-of-type(2){stroke-opacity:.72}
+:root[data-theme="light"] .art .rl:nth-of-type(3){stroke-opacity:.85}
+:root[data-theme="light"] .straw path:nth-of-type(1){stroke-opacity:.32}
+:root[data-theme="light"] .straw path:nth-of-type(2){stroke-opacity:.62}
+
 </style>
 </head>
 <body>
-<div class="prog" id="prog"></div><div class="bg" aria-hidden="true"><div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div><div class="gridbg"></div><canvas id="bgc"></canvas></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 32 32"><path d="M7 27V14.5C7 10.4 10 8 14 8H22" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M25.6 12.2c0 0-3 3.3-3 5.3a3 3 0 0 0 6 0c0-2-3-5.3-3-5.3z" fill="var(--acc2)"/></symbol></svg><div class="prog" id="prog"></div><div class="bg" aria-hidden="true"><div class="orbs"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div><div class="gridbg"></div><canvas id="bgc"></canvas></div>
 <noscript><p class="strip" style="padding:12px 20px">Sedotan needs JavaScript to show data.</p></noscript>
 <a class="skip" href="#atas" data-t="skip"></a>
-<header class="nav" id="nav"><div class="wrap"><a class="brand" href="#atas"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25H10V16L17 9H26" fill="none" stroke="var(--acc)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="9" r="2.2" fill="var(--ink)"/></svg>Sedotan</a><nav class="links" id="menu" aria-label="Main"><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><button id="tema" aria-label="Toggle theme">◐</button><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div></header>
+<header class="nav" id="nav"><div class="wrap"><a class="brand" href="#atas"><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg>Sedotan</a><nav class="links" id="menu" aria-label="Main"><a class="l" href="#ringkasan" data-t="n1"></a><a class="l" href="#grafik" data-t="n2"></a><a class="l" href="#aktivitas" data-t="n3"></a><a class="l" href="#cari" data-t="n4"></a><a class="l" href="#tentang" data-t="n5"></a></nav><div class="ctl"><button id="tema" aria-label="Toggle theme"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button><button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></div></header>
 
 <main id="atas" tabindex="-1">
-<section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt">Connecting…</b></span><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 430 300" aria-hidden="true"><defs><mask id="tm" maskUnits="userSpaceOnUse" x="0" y="0" width="430" height="300"><rect width="430" height="300" fill="#fff"/><path d="M24 262H112V194L198 108H298" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M24 262H112V194L198 108H298" fill="none" stroke="var(--acc)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" mask="url(#tm)"/><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="0s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="-1.33s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><circle r="5" fill="var(--ink)"><animateMotion dur="4s" begin="-2.66s" repeatCount="indefinite" path="M24 262H112V194L198 108H298"/></circle><g class="bars4"><line x1="338" y1="272" x2="338" y2="232" style="--n:0"/><line x1="362" y1="272" x2="362" y2="192" style="--n:1"/><line x1="386" y1="272" x2="386" y2="147" style="--n:2"/><line x1="410" y1="272" x2="410" y2="97" style="--n:3"/></g></svg></div></div></section>
+<section class="hero"><div class="wrap"><div class="hc"><div class="ht"><span class="live" id="live" role="status"><i></i><b id="liveTxt">Connecting…</b></span><h1 data-t="h1"></h1><p class="sub" data-t="sub"></p><a class="cta" href="#ringkasan" data-t="cta"></a><p class="disc" data-t="disc"></p></div><svg class="art" viewBox="0 0 520 340" aria-hidden="true" focusable="false">
+<defs>
+<filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="n"><animate attributeName="baseFrequency" dur="9s" values="0.012 0.02;0.02 0.012;0.012 0.02" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="9"/></filter>
+<radialGradient id="dr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="var(--acc)" stop-opacity=".85"/><stop offset="1" stop-color="var(--acc2)" stop-opacity=".7"/></radialGradient>
+<linearGradient id="fg" x1="-40" x2="110" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="fm" maskUnits="userSpaceOnUse" x="-80" y="-60" width="760" height="500"><rect x="-80" y="-60" width="760" height="500" fill="url(#fg)"/></mask><linearGradient id="wg" x1="0" y1="290" x2="0" y2="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="var(--acc)" stop-opacity=".5"/><stop offset="1" stop-color="var(--acc2)" stop-opacity=".12"/></linearGradient></defs>
+<g filter="url(#wob)" mask="url(#fm)">
+<path class="rl" pathLength="1" d="M-20 70C100 10 230 20 300 120S360 235 420 292" fill="none" stroke="var(--acc)" stroke-opacity=".22" stroke-width="30" stroke-linecap="round"/>
+<path class="rl" pathLength="1" d="M-20 70C100 10 230 20 300 120S360 235 420 292" fill="none" stroke="var(--acc)" stroke-opacity=".5" stroke-width="17" stroke-linecap="round"/>
+<path class="rl" pathLength="1" d="M-20 70C100 10 230 20 300 120S360 235 420 292" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>
+<path class="rf" d="M-20 70C100 10 230 20 300 120S360 235 420 292" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 24"/>
+</g>
+<g class="straw">
+<path d="M330 300V150Q330 96 384 96H452" fill="none" stroke="var(--ink)" stroke-opacity=".22" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330 300V150Q330 96 384 96H452" fill="none" stroke="var(--acc)" stroke-opacity=".38" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="sf" d="M330 300V150Q330 96 384 96H452" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 18"/>
+<path d="M330 300V150Q330 96 384 96H452" transform="translate(-3.5 -2)" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle class="dp" style="--d:0s" cx="452" cy="104" r="4.5" fill="url(#dr)"/><circle class="dp" style="--d:1s" cx="452" cy="104" r="3.6" fill="url(#dr)"/><circle class="dp" style="--d:2s" cx="452" cy="104" r="4" fill="url(#dr)"/>
+<ellipse class="rp" style="--d:0s" cx="420" cy="294" rx="10" ry="3.5" fill="none" stroke="#fff" stroke-opacity=".7"/><ellipse class="rp" style="--d:1.3s" cx="420" cy="294" rx="10" ry="3.5" fill="none" stroke="#fff" stroke-opacity=".7"/>
+<ellipse class="rp" style="--d:.6s" cx="330" cy="302" rx="9" ry="3" fill="none" stroke="#fff" stroke-opacity=".6"/>
+<g class="wA"><path d="M-720 292 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 V420 H-720Z" fill="url(#wg)"/></g><g class="wB"><path d="M-720 305 q24 -8 48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 t48 0 V420 H-720Z" fill="url(#wg)" opacity=".8"/></g></svg></div></div></section>
 
 <div class="wrap">
 <div class="banner" id="banner" role="alert"><span data-t="ban"></span><button id="ulang" data-t="retry"></button></div>
@@ -205,7 +276,7 @@ h2{position:relative}
 </div>
 </main>
 
-<footer class="ft"><div class="wrap"><div class="fg"><div class="fb"><a class="brand" href="#atas"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 25H10V16L17 9H26" fill="none" stroke="var(--acc)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="9" r="2.2" fill="var(--ink)"/></svg>Sedotan</a><p data-t="fAbout"></p></div><div><h3 data-t="fNav"></h3><a href="#ringkasan" data-t="n1"></a><a href="#grafik" data-t="n2"></a><a href="#aktivitas" data-t="n3"></a><a href="#cari" data-t="n4"></a><a href="#tentang" data-t="n5"></a></div><div><h3 data-t="fRes"></h3><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" data-t="fExp"></a><a href="https://docs.robinhood.com/chain" target="_blank" rel="noopener" data-t="fDoc"></a></div><div><h3 data-t="fSoc"></h3><a id="lx" href="#" target="_blank" rel="noopener" hidden>X</a><a href="https://github.com/sedotanxyz-sketch/sedotan" target="_blank" rel="noopener" data-t="fGh"></a></div></div><div class="fbar"><span data-t="foot"></span><a href="#atas" data-t="fTop"></a></div></div></footer>
+<footer class="ft"><div class="wrap"><div class="fg"><div class="fb"><a class="brand" href="#atas"><svg class="lgo" aria-hidden="true"><use href="#lg"/></svg>Sedotan</a><p data-t="fAbout"></p></div><div><h3 data-t="fNav"></h3><a href="#ringkasan" data-t="n1"></a><a href="#grafik" data-t="n2"></a><a href="#aktivitas" data-t="n3"></a><a href="#cari" data-t="n4"></a><a href="#tentang" data-t="n5"></a></div><div><h3 data-t="fRes"></h3><a href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener" data-t="fExp"></a><a href="https://docs.robinhood.com/chain" target="_blank" rel="noopener" data-t="fDoc"></a></div><div><h3 data-t="fSoc"></h3><a id="lx" href="#" target="_blank" rel="noopener" hidden>X</a><a href="https://github.com/sedotanxyz-sketch/sedotan" target="_blank" rel="noopener" data-t="fGh"></a></div></div><div class="fbar"><span data-t="foot"></span><a href="#atas" data-t="fTop"></a></div></div></footer>
 
 <script>
 (function(){
@@ -354,6 +425,12 @@ if(cx){colr();sz();draw();window.addEventListener("resize",function(){sz();draw(
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&!reduce&&!run){run=true;loop()}});
   $("tema").addEventListener("click",function(){setTimeout(function(){colr();draw()},0)});
   if(!reduce){run=true;loop()}}
+
+/* adegan air: jeda saat tak terlihat, statis bila reduce-motion, pembatas gelombang */
+var art=document.querySelector(".art"),hc=document.querySelector(".hc");
+if(reduce)document.querySelectorAll(".art animate").forEach(function(a){a.remove()});
+if(art&&hc&&"IntersectionObserver" in window){new IntersectionObserver(function(e){var v=e[0].isIntersecting;hc.classList.toggle("off",!v);try{v?art.unpauseAnimations():art.pauseAnimations()}catch(x){}}).observe(hc)}
+document.querySelectorAll("section.s").forEach(function(sec,i){var d=document.createElement("div");d.className="wv"+(i%2?" r":"");d.setAttribute("aria-hidden","true");d.innerHTML='<svg viewBox="0 0 1200 40" preserveAspectRatio="xMidYMid slice"><path pathLength="1" d="M0 22C120 4 240 40 360 22S600 4 720 22 960 40 1080 22 1170 12 1200 20"/></svg>';sec.insertBefore(d,sec.firstChild)});
 })();
 </script>
 </body>
